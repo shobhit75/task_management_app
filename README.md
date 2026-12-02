@@ -47,8 +47,8 @@ npm run build --workspace @atlas/web
 python3 -m pytest -q apps/analytics
 ```
 
-Run `docker compose config --quiet` and the production overlay config check on a machine with Docker. The database-backed security tests are opt-in with `RUN_DB_TESTS=true` and must target an isolated database because they create and mutate test data.
+Run `docker compose config --quiet` and the production overlay config check on a machine with Docker. To run the database-backed security tests, set `RUN_DB_TESTS=true` and target an isolated database because these tests create and mutate test data.
 
-## Production gates
+## Production configuration
 
-The local stack is intentionally convenient, not production-safe by default. Production requires rotated secrets, `SEED_ON_START=false`, real TLS certificates, private PostgreSQL/Redis/MinIO/Mailpit networking, off-host encrypted backups with a tested restore, queue and database monitoring, a staging migration rehearsal, and a rollback image. Readiness is dependency-aware; liveness is not.
+Before production deployment, configure rotated secrets, `SEED_ON_START=false`, real TLS certificates, private PostgreSQL/Redis/MinIO/Mailpit networking, off-host encrypted backups with a tested restore, queue and database monitoring, a staging migration rehearsal, and a rollback image. The stack provides dependency-aware readiness checks and a separate liveness check.
