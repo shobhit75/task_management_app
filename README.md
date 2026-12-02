@@ -51,4 +51,4 @@ Run `docker compose config --quiet` and the production overlay config check on a
 
 ## Production configuration
 
-Before production deployment, configure rotated secrets, `SEED_ON_START=false`, real TLS certificates, private PostgreSQL/Redis/MinIO/Mailpit networking, off-host encrypted backups with a tested restore, queue and database monitoring, a staging migration rehearsal, and a rollback image. The stack provides dependency-aware readiness checks and a separate liveness check.
+The local stack is intentionally convenient, not production-safe by default. Before production deployment, configure rotated secrets, `SEED_ON_START=false`, real TLS certificates, private PostgreSQL/Redis/MinIO/Mailpit networking, off-host encrypted backups with a tested restore, queue and database monitoring, a staging migration rehearsal, and a rollback image. The stack provides dependency-aware readiness checks and a separate liveness check.
